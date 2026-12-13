@@ -704,7 +704,7 @@ async function runAgent(agentKey, prompt, delay) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'qwen/qwen3-8b:free',
+        model: 'openrouter/free',
         max_tokens: 600,
         transforms: ['middle-out'],
         messages: [{ role: 'user', content: prompt }]
@@ -713,18 +713,24 @@ async function runAgent(agentKey, prompt, delay) {
     const data = await resp.json();
     let text = data.choices?.[0]?.message?.content || '';
     text = text.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
-    if (!text) text = getFallback(agentKey);
+    if (data.model) console.log('[war-room] ' + agentKey + ' answered by ' + data.model);
+    if (!text) text = labelFallback(getFallback(agentKey));
     showThinkingInPanel(agentKey, false);
     state.outputs[agentKey] = text;
     setAgentOutput(agentKey, text);
     setAgentStatus(agentKey, 'complete');
   } catch(e) {
     showThinkingInPanel(agentKey, false);
-    const fallback = getFallback(agentKey);
+    const fallback = labelFallback(getFallback(agentKey));
     state.outputs[agentKey] = fallback;
     setAgentOutput(agentKey, fallback);
     setAgentStatus(agentKey, 'complete');
   }
+}
+
+// A visitor must be able to tell a live answer from a prepared one.
+function labelFallback(text) {
+  return '[Prepared sample: the live model was unavailable for this run.]\n\n' + text;
 }
 
 function getFallback(agentKey) {
