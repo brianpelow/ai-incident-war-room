@@ -43,7 +43,7 @@ Every scenario here is a failure of governance infrastructure that did not exist
 | Repo | What it is |
 |------|-----------|
 | [ai-governance-framework](https://github.com/brianpelow/ai-governance-framework) | The replay imperative -- the framework these incidents violate |
-| [orbit-platform](https://github.com/brianpelow/orbit-platform) | The control plane that would have blocked the rogue deployment |
+| [image-governance-pipeline](https://github.com/brianpelow/image-governance-pipeline) | The control plane that would have blocked the rogue deployment |
 | [cab-automation](https://github.com/brianpelow/cab-automation) | The CAB gate that was bypassed |
 | [IncidentPilot](https://github.com/brianpelow/IncidentPilot) | Production multi-agent incident response |
 
